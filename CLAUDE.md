@@ -13,8 +13,8 @@ Instruções para qualquer sessão Claude Code (local ou nuvem) que trabalhe nes
 
 **O que é isto, em uma frase:** o **manual da frota** de scanners de arbitragem de
 cartas Pokémon (repo **público**) — o ponto único de consulta do que se repete entre
-os scanners: erros comuns, referências de preço, chaves de API, GitHub Actions,
-modelo de entrega e a cópia-mestra do skill `/auto`. **Não é um scanner** — aqui não
+os scanners: erros comuns, referências de preço, chaves de API, GitHub Actions e
+modelo de entrega. **Não é um scanner** — aqui não
 se roda scan nenhum; roda-se documentação e o tooling compartilhado.
 
 ## Papel deste repo na frota
@@ -51,7 +51,6 @@ se roda scan nenhum; roda-se documentação e o tooling compartilhado.
 | `03-CHAVES-API.md` | todas as chaves: onde moram (PC × secrets GitHub), como conferir/setar |
 | `04-GITHUB-ACTIONS.md` | workflows por scanner (scans só por dispatch manual) |
 | `05-MODELO-ENTREGA.md` | o formato padrão da tabela de entrega (estilo MYP) |
-| `06-AUTO-SKILL.md` | o que é o comando `/auto` e como manter as cópias em sincronia |
 | `07-PLUGINS-CLAUDE-CODE.md` | setup global do Claude Code (plugins × skills × proxies), o que vale no Cowork, script `tooling/setup_claude_plugins.ps1` |
 | `08-ESTILO-RESPOSTA.md` | **estilo de resposta da frota**: conciso, teto de 200 palavras, estrutura Objetivo → O que foi feito → Dependências; o que fica fora do teto (tabela de entrega verbatim, comandos, prova de teste) |
 | `HANDOFF-DOUBLEHOLO.md` | handoff da integração DoubleHolo (status: concluído 2026-06-28) |
@@ -70,25 +69,11 @@ Dois scanners têm nome de pasta local (PC do operador) diferente do repo no Git
 | `sealed-arbitrage-scanner` | `sealed-scanner` |
 
 Ao editar os documentos: contexto de **GitHub** (secrets, Actions, URLs) usa o nome
-do **repo**; contexto de **PC do operador** (caminhos, `sync-auto-skill.sh`) usa o
-nome da **pasta local**. O `tooling/sync-auto-skill.sh` usa nomes de pasta local
-**de propósito** — não "corrigir".
+do **repo**; contexto de **PC do operador** (caminhos) usa o
+nome da **pasta local**.
 
 ## Tooling compartilhado (`tooling/`)
 
-- **`auto.md`** — cópia-mestra do skill `/auto` da frota. Editar SEMPRE aqui e
-  sincronizar para os repos (no PC do operador, que tem as pastas irmãs):
-  ```bash
-  bash tooling/sync-auto-skill.sh --check          # dry-run: mostra o que difere
-  bash tooling/sync-auto-skill.sh                  # aplica nos 8 repos (idempotente, CR normalizado)
-  bash tooling/sync-auto-skill.sh --user           # + cópias de usuário: ~/.claude/commands/auto.md
-                                                   #   (master + cabeçalho de precedência) e
-                                                   #   ~/.claude/skills/auto-cowork/SKILL.md
-  bash tooling/tests/test_sync_auto_skill.sh       # testes do script (HOME falso, offline)
-  ```
-  Sem `--user` o script não escreve fora dos repos. A skill do Cowork chama-se
-  `auto-cowork` de propósito: uma skill pessoal chamada `auto` sombreia o comando
-  `/auto` do terminal e o de cada repo.
 - **`doubleholo_signals.py`** — lado Python canônico da integração DoubleHolo
   (subcomandos `discover` e `ingest`). A nota `dh_score` (0-100) é calculada **só
   aqui**; `card-trader-scanner` e `pokemon-longterm-outlook` apenas **leem** o JSON
@@ -131,7 +116,6 @@ nome da **pasta local**. O `tooling/sync-auto-skill.sh` usa nomes de pasta local
 
 ```bash
 cd tooling && python -m pytest test_doubleholo_signals.py -q   # 14 testes, offline
-bash tooling/tests/test_sync_auto_skill.sh                     # sync do /auto (HOME falso)
 bash tooling/tests/test_skill_frontmatter.sh                   # frontmatter de tooling/*/SKILL.md (regras do upload)
 ```
 

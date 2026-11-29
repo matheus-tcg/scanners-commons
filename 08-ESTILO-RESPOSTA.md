@@ -114,8 +114,7 @@ grep -rl 'FLEET:ESTILO-RESPOSTA' ~/*/CLAUDE.md      # onde o bloco já está
 ```
 
 Mudou a regra? Edite **este arquivo**, bump a versão do marcador
-(`v1` → `v2`) e replique o bloco nos repos por PR. Mesma disciplina do
-`tooling/auto.md` ([`06-AUTO-SKILL.md`](06-AUTO-SKILL.md)): fonte única aqui,
+(`v1` → `v2`) e replique o bloco nos repos por PR. Fonte única aqui,
 cópias derivadas lá.
 
 > **Onde isto NÃO alcança:** o campo de **preferências pessoais do claude.ai**
