@@ -94,12 +94,14 @@ Regerar do clone quando quiser atualizar.
 
 ### `grill-me` (skill da frota) — upload
 
-Skill própria, cópia-mestra versionada em `tooling/grill-me/SKILL.md`: faz o
+> Desde 30/11/2026 as cópias-mestras de `grill-me`, `grill-to-prompt` e `grafo-tarefa` ficam no repo **privado** `matheuscllm-projects/claude-skills` (pasta `skills/`). Os caminhos abaixo são desse repo.
+
+Skill própria, cópia-mestra versionada em `claude-skills/skills/grill-me/SKILL.md`: faz o
 Claude te entrevistar (uma pergunta por vez) até a decisão fechar, antes de
 executar. Empacotar e subir:
 
 ```bash
-python3 -m scripts.package_skill tooling/grill-me   # a partir da pasta da skill-creator
+python3 -m scripts.package_skill claude-skills/skills/grill-me   # a partir da pasta da skill-creator
 # → grill-me.skill  (é um zip com grill-me/SKILL.md dentro)
 ```
 
@@ -138,7 +140,7 @@ A invocação explícita que se queria já existe: **chame a skill pelo nome**
 
 ### `grill-to-prompt` (skill da frota) — o pipeline `grill-me` → `prompt-master-tcg`
 
-Skill de **cola**, cópia-mestra em `tooling/grill-to-prompt/SKILL.md`
+Skill de **cola**, cópia-mestra em `claude-skills/skills/grill-to-prompt/SKILL.md`
 (decisão 2026-09-21): encadeia, na mesma conversa, a entrevista socrática da
 `grill-me` e a compilação em prompt da `prompt-master-tcg`. Ela **não copia
 nem reescreve** o método de nenhuma das duas — carrega cada uma na sua fase e
@@ -160,20 +162,20 @@ faltar, a skill avisa e para, não improvisa.
 Empacotar e subir, mesmo canal da `grill-me`:
 
 ```bash
-python3 -m scripts.package_skill tooling/grill-to-prompt   # a partir da pasta da skill-creator
+python3 -m scripts.package_skill claude-skills/skills/grill-to-prompt   # a partir da pasta da skill-creator
 # → grill-to-prompt.skill  (zip com grill-to-prompt/SKILL.md dentro)
 ```
 
 Upload em claude.ai → Settings → Capabilities → Skills. Vale o mesmo aviso
 da `grill-me`: skill de conversa dispara pouco sozinha — **invoque pelo nome**
 ("usa a skill `grill-to-prompt`" ou `/grill-to-prompt`). O frontmatter de
-todas as skills versionadas em `tooling/` é travado por
-`tooling/tests/test_skill_frontmatter.sh` (mesmas regras que o
+todas as skills versionadas em `claude-skills/skills/` é travado por
+`claude-skills/tests/test_skill_frontmatter.sh` (mesmas regras que o
 `package_skill` barra no upload).
 
 ### `grafo-tarefa` (skill da frota) — tarefa repetível em etapas com portão
 
-Cópia-mestra em `tooling/grafo-tarefa/SKILL.md` (pendencias#31, 2026-11-02):
+Cópia-mestra em `claude-skills/skills/grafo-tarefa/SKILL.md` (pendencias#31, 2026-11-02):
 o Claude define o "pronto" antes de começar, quebra a tarefa em nós (entrada,
 saída, checagem), faz em **código** todo passo de resposta única (juntar,
 contar, comparar preço) e só conclui quando cada portão passou com evidência.
@@ -185,7 +187,7 @@ existirem; sem eles, roda com o subagente geral.
 Empacotar e subir, mesmo canal da `grill-me`:
 
 ```bash
-python3 -m scripts.package_skill tooling/grafo-tarefa   # a partir da pasta da skill-creator
+python3 -m scripts.package_skill claude-skills/skills/grafo-tarefa   # a partir da pasta da skill-creator
 # → grafo-tarefa.skill
 ```
 
@@ -201,7 +203,7 @@ vale (regra de ouro no topo); o veredito diz se vale para a frota.
 
 | Pendência | Ferramenta | Canal | Veredito |
 |---|---|---|---|
-| #31 | `grafo-tarefa` | skill da frota (upload claude.ai) | **Implementada** (`tooling/grafo-tarefa/`). Falta subir o `.skill` e o piloto |
+| #31 | `grafo-tarefa` | skill da frota (upload claude.ai) | **Implementada** (`claude-skills/skills/grafo-tarefa/`). Falta subir o `.skill` e o piloto |
 | #11 | subagentes `rapido`/`padrao`/`profundo` | arquivos em `~/.claude/agents/` (PC) | **Instalar** — script pronto na issue, risco zero, a `grafo-tarefa` usa |
 | #26 | `security-audit` (Cloudflare) | `npx skills add … --global` (PC) | **Instalar** — rodar 1× por repo, um de cada vez (gasta muito) |
 | #25 | REA | MCP via `npx rea-agents setup` (PC, Node 22+) | **Instalar** — achar endpoints JSON dos marketplaces e da PSA; sempre deslogado |

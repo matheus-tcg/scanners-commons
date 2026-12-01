@@ -116,7 +116,7 @@ nome da **pasta local**.
 
 ```bash
 cd tooling && python -m pytest test_doubleholo_signals.py -q   # 14 testes, offline
-bash tooling/tests/test_skill_frontmatter.sh                   # frontmatter de tooling/*/SKILL.md (regras do upload)
+# teste de frontmatter das skills: mudou para o repo privado claude-skills (tests/test_skill_frontmatter.sh)
 ```
 
 ## Fluxo de desenvolvimento e segurança
