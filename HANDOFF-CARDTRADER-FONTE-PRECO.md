@@ -2,7 +2,7 @@
 
 **Status: RESOLVIDO em 2026-08-22** (sessão local no PC do operador) ·
 Criado em 2026-08-22 (sessão Claude Code na nuvem) ·
-Repo-alvo: `matheuscllm-lgtm/card-trader-scanner`
+Repo-alvo: `matheus-tcg/card-trader-scanner`
 
 > **Desfecho:** caminho (c) executado. (1) Re-run canônico do G6 falhou de novo
 > (pokemontcg.io voltou a 500/502 em ~1 min de scan — a "recuperação" das

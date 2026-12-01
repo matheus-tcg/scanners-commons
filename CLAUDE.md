@@ -25,7 +25,7 @@ se roda scan nenhum; roda-se documentação e o tooling compartilhado.
   daquele repo; para regras **cross-scanner** (margem, entrega, threshold, chaves),
   vale este manual — e mudanças cross-scanner devem ser atualizadas **primeiro aqui**
   e depois replicadas nos blocos dos scanners.
-- Cópia-mestra local no PC do operador: `C:\Users\mathe\scanners-commons\` (manter
+- Cópia-mestra local no PC do operador: `C:\Users\mathe\tcg\scanners-commons\` (manter
   espelhada com o GitHub).
 
 ## Invariantes da frota (resumo — texto canônico no `README.md`)
@@ -79,7 +79,7 @@ nome da **pasta local**.
   aqui**; `card-trader-scanner` e `pokemon-longterm-outlook` apenas **leem** o JSON
   gerado (`ingest --json`) — nunca recalculam (evita fórmulas divergindo entre
   repos). Preço de referência continua sendo TCGplayer — este pipeline só trata
-  SINAIS. Leitura premium = DOM-scraper JS (`~/doubleholo-scraper/`, PC do
+  SINAIS. Leitura premium = DOM-scraper JS (`~/tcg/doubleholo-scraper/`, PC do
   operador); harvest de token é bloqueado de propósito.
 - **`test_doubleholo_signals.py`** — testes do pipeline.
 - **`setup_claude_plugins.ps1`** — one-shot pro PC do operador: marketplaces +

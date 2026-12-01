@@ -1,6 +1,6 @@
 """Testes do pipeline DoubleHolo (dh_score canônico + extração + normalização).
 
-Rodar:  cd ~/scanners-commons/tooling && python -m pytest test_doubleholo_signals.py -q
+Rodar:  cd ~/tcg/scanners-commons/tooling && python -m pytest test_doubleholo_signals.py -q
 """
 from doubleholo_signals import (_tcg_product_id, dh_score, forecast_dir,
                                 normalize_record)

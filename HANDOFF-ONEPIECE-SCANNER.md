@@ -14,7 +14,7 @@ abaixo é o handoff original, preservado como registro.)*
 > MESMA coisa que o `dbs_scanner.py` (Dragon Ball, PR #57), porém para o
 > **One Piece Card Game**. Pedido do operador em 2026-07-17.
 >
-> **Onde o código nasce:** no repo `matheuscllm-lgtm/card-trader-scanner`, ao
+> **Onde o código nasce:** no repo `matheus-tcg/card-trader-scanner`, ao
 > lado do `dbs_scanner.py` (lá handoffs são gitignored — por isso este arquivo
 > mora AQUI no scanners-commons, o lar de handoffs da frota).
 >
@@ -24,7 +24,7 @@ abaixo é o handoff original, preservado como registro.)*
 ## 0. O que é "a mesma coisa" (modelo pronto: `dbs_scanner.py`)
 
 O scanner de referência está mergindo pelo PR
-[#57](https://github.com/matheuscllm-lgtm/card-trader-scanner/pull/57)
+[#57](https://github.com/matheus-tcg/card-trader-scanner/pull/57)
 (`dbs_scanner.py` + `tests/test_dbs_scanner.py` + seção no CLAUDE.md). Ele já
 resolve, TESTADO (34 testes offline, CI verde):
 

@@ -24,14 +24,14 @@
 **Testes (todos verdes):** pipeline **13** · outlook **68** · CardTrader **200**.
 **Rodar:** `cd <repo> && PYTHONIOENCODING=utf-8 .venv\Scripts\python.exe -m pytest tests/ -q` (no scanners-commons: `cd tooling && python -m pytest test_doubleholo_signals.py -q`).
 
-**A 4ª peça (NÃO commitada, fica local):** o **DOM-scraper** em `~/doubleholo-scraper/doubleholo_scraper.js` — leitor premium que raspa o DOM logado (sem token). Ver `~/doubleholo-scraper/HANDOFF.md`. **2026-06-28:** `referenceUrl` agora PREFERE `tcgplayer.com/product/` (fallback genérico) — não dropa mais a chave de join caladamente. Edição local (repo não-git).
+**A 4ª peça (NÃO commitada, fica local):** o **DOM-scraper** em `~/tcg/doubleholo-scraper/doubleholo_scraper.js` — leitor premium que raspa o DOM logado (sem token). Ver `~/tcg/doubleholo-scraper/HANDOFF.md`. **2026-06-28:** `referenceUrl` agora PREFERE `tcgplayer.com/product/` (fallback genérico) — não dropa mais a chave de join caladamente. Edição local (repo não-git).
 
 ---
 
 ## 1. Arquitetura (as 4 peças e como se ligam)
 
 ```
-[1] DOM-scraper JS (~/doubleholo-scraper/)   →  lê o DOM premium logado (F12), SEM token
+[1] DOM-scraper JS (~/tcg/doubleholo-scraper/)   →  lê o DOM premium logado (F12), SEM token
         ↓ baixa JSON cru {cardId,name,number,marketPrice,referenceUrl,premium{...}}
 [2] pipeline (scanners-commons/tooling/doubleholo_signals.py)
         ingest --json  →  registro CANÔNICO: {tcg_product_id, dh_score, signals{...}}
@@ -63,7 +63,7 @@ base 50
 ## 2. Loop de uso REAL (como acender a coluna DH)
 
 1. **Raspar** os cards no DoubleHolo logado (Chrome): abrir `/card/<id>`, F12 → Console → colar `doubleholo_scraper.js` → `await dhCard()` por card (ou navegar e rodar a extração; ver snippet no §6). Junta num JSON array.
-2. **Ingest:** `cd ~/scanners-commons/tooling && python doubleholo_signals.py ingest raw.json --json > canon.json`
+2. **Ingest:** `cd ~/tcg/scanners-commons/tooling && python doubleholo_signals.py ingest raw.json --json > canon.json`
 3. **Rodar com a coluna DH:**
    - Outlook: `.venv\Scripts\python.exe run_outlook.py --eras "Mega Evolution" --doubleholo canon.json --max-price 2000` (⚠ join SÓ funciona com `--source tcgcsv`, o default).
    - CardTrader: `cardtrader_postprocess.py --input scan.xlsx --output rel.xlsx --doubleholo canon.json`
@@ -137,7 +137,7 @@ com número no fim, ex. `/card/52333/pikachu-ex-pokemon-ascended-heroes-276`).
 
 ## 6. Snippet de extração (cola no Console F12 da página /card/<id>, devolve JSON cru)
 
-> Versão com o fix da população (DOM-anchored). Use `JSON.stringify(o)` no fim. O `doubleholo_scraper.js` completo (com `dhCard()`/`dhSetLinks()`/download) está em `~/doubleholo-scraper/`.
+> Versão com o fix da população (DOM-anchored). Use `JSON.stringify(o)` no fim. O `doubleholo_scraper.js` completo (com `dhCard()`/`dhSetLinks()`/download) está em `~/tcg/doubleholo-scraper/`.
 
 Campos do JSON cru que o `ingest` consome: `cardId, name, set, number, marketPrice, priceChangePct, offerUrl, referenceUrl, premium{psa10,totalGraded,gemRate,bestROI,forecast,aiGrade,aiSignal}, premiumRendered`.
 

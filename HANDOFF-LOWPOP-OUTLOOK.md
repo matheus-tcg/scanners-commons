@@ -2,8 +2,8 @@
 
 **Status: ABERTO — PR draft aguardando merge + calibração das faixas** ·
 Criado em 2026-09-21 (sessão Claude Code na nuvem) ·
-Repo-alvo: `matheuscllm-lgtm/pokemon-longterm-outlook` ·
-PR: https://github.com/matheuscllm-lgtm/pokemon-longterm-outlook/pull/27
+Repo-alvo: `matheus-tcg/pokemon-longterm-outlook` ·
+PR: https://github.com/matheus-tcg/pokemon-longterm-outlook/pull/27
 (branch `claude/gracious-lamport-w3gsp4`, draft, CI a conferir)
 
 > **Para a próxima sessão, em uma frase:** o operador pediu um "scanner do

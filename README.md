@@ -35,13 +35,13 @@ Termos rápidos (o operador é médico, não programador):
 
 | Scanner | Pasta local | Repo GitHub | Compra (loja) | Referência de preço | Chaves necessárias |
 |---|---|---|---|---|---|
-| **MYP** | `myp-arbitrage-scanner` | `matheuscllm-lgtm/myp-arbitrage-scanner` | MYP Cards (BR, R$) | **tcgcsv.com** (real) → pokemontcg.io → `.estat-tcg` (fallback) | `POKEMONTCG_API_KEY`, `FIRECRAWL_API_KEY` |
-| **CardTrader** | `card-trader-scanner` | `matheuscllm-lgtm/card-trader-scanner` | CardTrader (Europa, €/US$) | **pokemontcg.io** (+ validação per-blueprint) → fallback **tcgcsv.com** (sets sem preço, ex. `asc`) | `CT_JWT`, `POKEMONTCG_API_KEY` |
-| **Liga** | `liga-pokemon-scanner` | `matheuscllm-lgtm/liga-cards-scanner` | Liga Pokémon (BR, R$) | **pokemontcg.io** (usa `POKEMONTCG_API_KEY` se houver; **única fonte real implementada** no repo — sem preço → `n/d` honesto) | `POKEMONTCG_API_KEY` (CI mock/offline; coleta ao vivo é headful) |
-| **COMC** | `scanner-comc` | `matheuscllm-lgtm/scanner-comc` | COMC (US, US$) | **tcgcsv.com** (market→mid→low) | `FIRECRAWL_API_KEY` (usada por qualquer run no fetch-mode default `firecrawl`; só `--fetch-mode playwright` dispensa) |
-| **eBay** | `ebay-arbitrage-scanner` | `matheuscllm-lgtm/ebay-arbitrage-scanner` | eBay (US, US$) | **PriceCharting** (raw + graded) | `EBAY_CLIENT_ID`, `EBAY_CLIENT_SECRET` |
-| **Selados** | `sealed-arbitrage-scanner` | `matheuscllm-lgtm/sealed-scanner` | Liga / OLX / Amazon BR / ML | **TCGplayer US** (selado) | `FIRECRAWL_API_KEY` |
-| **Selados PT-BR** | `ptbr-sealed-scanner` | `matheuscllm-lgtm/ptbr-sealed-scanner` (privado) | Liga Pokémon (produtos em **português**) | **eBay US menor BIN ativo, vendedor EUA** (classifica; TCGplayer não lista PT-BR) · gêmeo EN TCGplayer informativo · vendidos = só liquidez | `EBAY_CLIENT_ID`, `EBAY_CLIENT_SECRET` |
+| **MYP** | `myp-arbitrage-scanner` | `matheus-tcg/myp-arbitrage-scanner` | MYP Cards (BR, R$) | **tcgcsv.com** (real) → pokemontcg.io → `.estat-tcg` (fallback) | `POKEMONTCG_API_KEY`, `FIRECRAWL_API_KEY` |
+| **CardTrader** | `card-trader-scanner` | `matheus-tcg/card-trader-scanner` | CardTrader (Europa, €/US$) | **pokemontcg.io** (+ validação per-blueprint) → fallback **tcgcsv.com** (sets sem preço, ex. `asc`) | `CT_JWT`, `POKEMONTCG_API_KEY` |
+| **Liga** | `liga-pokemon-scanner` | `matheus-tcg/liga-cards-scanner` | Liga Pokémon (BR, R$) | **pokemontcg.io** (usa `POKEMONTCG_API_KEY` se houver; **única fonte real implementada** no repo — sem preço → `n/d` honesto) | `POKEMONTCG_API_KEY` (CI mock/offline; coleta ao vivo é headful) |
+| **COMC** | `scanner-comc` | `matheus-tcg/scanner-comc` | COMC (US, US$) | **tcgcsv.com** (market→mid→low) | `FIRECRAWL_API_KEY` (usada por qualquer run no fetch-mode default `firecrawl`; só `--fetch-mode playwright` dispensa) |
+| **eBay** | `ebay-arbitrage-scanner` | `matheus-tcg/ebay-arbitrage-scanner` | eBay (US, US$) | **PriceCharting** (raw + graded) | `EBAY_CLIENT_ID`, `EBAY_CLIENT_SECRET` |
+| **Selados** | `sealed-arbitrage-scanner` | `matheus-tcg/sealed-scanner` | Liga / OLX / Amazon BR / ML | **TCGplayer US** (selado) | `FIRECRAWL_API_KEY` |
+| **Selados PT-BR** | `ptbr-sealed-scanner` | `matheus-tcg/ptbr-sealed-scanner` (privado) | Liga Pokémon (produtos em **português**) | **eBay US menor BIN ativo, vendedor EUA** (classifica; TCGplayer não lista PT-BR) · gêmeo EN TCGplayer informativo · vendidos = só liquidez | `EBAY_CLIENT_ID`, `EBAY_CLIENT_SECRET` |
 
 > A chave **`POKEMONTCG_API_KEY`** é a mesma pra todos (valor gerenciado nas variáveis de ambiente do Windows e nos secrets do GitHub — **o valor não é versionado**; ver [`03-CHAVES-API.md`](03-CHAVES-API.md) pra conferir/setar).
 
