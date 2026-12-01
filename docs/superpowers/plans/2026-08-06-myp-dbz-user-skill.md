@@ -4,17 +4,17 @@
 
 **Goal:** Criar o skill user-level `myp-dbz-scan` (wrapper fino do skill canônico `scan-myp-dbz` do repo) e reescrever o `myp-scan` Pokémon no mesmo padrão, curando o drift 5×6 grupos.
 
-**Architecture:** Wrapper fino — cada skill user-level carrega só gatilhos + menu de rótulos dos 6 grupos + delegação dura pro SKILL.md canônico dentro de `~/myp-arbitrage-scanner` (única fonte de verdade, travada por teste no caso DBZ). Nenhuma lista de edições é copiada.
+**Architecture:** Wrapper fino — cada skill user-level carrega só gatilhos + menu de rótulos dos 6 grupos + delegação dura pro SKILL.md canônico dentro de `~/tcg/myp-arbitrage-scanner` (única fonte de verdade, travada por teste no caso DBZ). Nenhuma lista de edições é copiada.
 
 **Tech Stack:** Arquivos markdown de skill do Claude Code (frontmatter YAML `name`/`description`). Sem código, sem dependências.
 
 ## Global Constraints
 
-- Spec aprovado: `~/scanners-commons/docs/superpowers/specs/2026-08-04-myp-dbz-user-skill-design.md`.
+- Spec aprovado: `~/tcg/scanners-commons/docs/superpowers/specs/2026-08-04-myp-dbz-user-skill-design.md`.
 - `~/.claude/skills/` NÃO é repo git — os SKILL.md não têm commit; só este plano e o spec são versionados (repo `scanners-commons`).
 - PROIBIDO copiar listas de edições/substrings pros wrappers (é a causa do drift que o spec cura).
 - Nomes: skill novo = `myp-dbz-scan`; skill existente mantém `name: myp-scan` e os gatilhos atuais ("roda o MYP", "scan MYP", "escaneia a MYP").
-- Alvos da delegação (têm que existir): `~/myp-arbitrage-scanner/.claude/skills/scan-myp-dbz/SKILL.md` e `~/myp-arbitrage-scanner/.claude/skills/scan-myp/SKILL.md`.
+- Alvos da delegação (têm que existir): `~/tcg/myp-arbitrage-scanner/.claude/skills/scan-myp-dbz/SKILL.md` e `~/tcg/myp-arbitrage-scanner/.claude/skills/scan-myp/SKILL.md`.
 - Invariantes da frota repetidos nos wrappers: entrega verbatim via ferramenta (`myp_dbz_summary.py` / `myp_summary.py`), 2 links por linha em todo bucket, um grupo por vez / nunca 2 scans no mesmo IP, threshold 30 percent inteiro, sem recomendação de compra.
 
 ---
@@ -25,7 +25,7 @@
 - Create: `C:\Users\mathe\.claude\skills\myp-dbz-scan\SKILL.md`
 
 **Interfaces:**
-- Consumes: skill canônico `~/myp-arbitrage-scanner/.claude/skills/scan-myp-dbz/SKILL.md` (já existe, PR #95).
+- Consumes: skill canônico `~/tcg/myp-arbitrage-scanner/.claude/skills/scan-myp-dbz/SKILL.md` (já existe, PR #95).
 - Produces: skill user-level que dispara de qualquer sessão; Task 4 valida seu frontmatter e alvos.
 
 - [ ] **Step 1: Escrever o arquivo com este conteúdo exato**
@@ -33,7 +33,7 @@
 ````markdown
 ---
 name: myp-dbz-scan
-description: Use when the operator wants to run the MYP Dragon Ball arbitrage scanner ("roda o DBZ", "scan dragon ball", "roda o MYP DBZ", "escaneia Fusion World", "DBS Masters no MYP"). As 123 edições estão divididas em 6 grupos por recência; PERGUNTE qual(is) grupo(s) rodar (AskUserQuestion), depois dê git pull na main de ~/myp-arbitrage-scanner, LEIA .claude/skills/scan-myp-dbz/SKILL.md daquele repo e siga-o VERBATIM — listas de edições, comandos e entrega via myp_dbz_summary.py moram lá.
+description: Use when the operator wants to run the MYP Dragon Ball arbitrage scanner ("roda o DBZ", "scan dragon ball", "roda o MYP DBZ", "escaneia Fusion World", "DBS Masters no MYP"). As 123 edições estão divididas em 6 grupos por recência; PERGUNTE qual(is) grupo(s) rodar (AskUserQuestion), depois dê git pull na main de ~/tcg/myp-arbitrage-scanner, LEIA .claude/skills/scan-myp-dbz/SKILL.md daquele repo e siga-o VERBATIM — listas de edições, comandos e entrega via myp_dbz_summary.py moram lá.
 ---
 
 # MYP Dragon Ball — wrapper do skill canônico do repo
@@ -44,7 +44,7 @@ comandos, contrato de entrega) vive no skill canônico DENTRO do repo —
 partição travada por teste (`test_scan_dbz_skill_profiles.py`). NÃO duplique
 aquele conteúdo aqui: cópia é como nasce drift.
 
-**Fonte de verdade:** `~/myp-arbitrage-scanner/.claude/skills/scan-myp-dbz/SKILL.md`
+**Fonte de verdade:** `~/tcg/myp-arbitrage-scanner/.claude/skills/scan-myp-dbz/SKILL.md`
 (se este wrapper divergir dela, ela manda).
 
 ## Passo 1 — SEMPRE perguntar o grupo primeiro
@@ -64,7 +64,7 @@ repo; nunca deduzir/inventar substrings de cabeça.
 ## Passo 2 — atualizar o repo e seguir o skill canônico
 
 ```bash
-cd ~/myp-arbitrage-scanner && git pull origin main
+cd ~/tcg/myp-arbitrage-scanner && git pull origin main
 ```
 
 Depois LEIA `.claude/skills/scan-myp-dbz/SKILL.md` e siga-o à risca: rota
@@ -93,7 +93,7 @@ Expected: `True` duas vezes.
 - Modify: `C:\Users\mathe\.claude\skills\myp-scan\SKILL.md` (substituição completa do conteúdo)
 
 **Interfaces:**
-- Consumes: skill canônico `~/myp-arbitrage-scanner/.claude/skills/scan-myp/SKILL.md` (6 grupos, 2026-07-02).
+- Consumes: skill canônico `~/tcg/myp-arbitrage-scanner/.claude/skills/scan-myp/SKILL.md` (6 grupos, 2026-07-02).
 - Produces: `myp-scan` sem o conteúdo drifado (5 grupos); Task 4 valida.
 
 - [ ] **Step 1: Sobrescrever o arquivo com este conteúdo exato**
@@ -101,7 +101,7 @@ Expected: `True` duas vezes.
 ````markdown
 ---
 name: myp-scan
-description: Use when the operator wants to run the MYP Cards arbitrage scanner ("roda o MYP", "scan MYP", "escaneia a MYP"). O catálogo (~112 edições com preço TCG real) está dividido em 6 grupos por recência; PERGUNTE qual(is) grupo(s) rodar (AskUserQuestion), depois dê git pull na main de ~/myp-arbitrage-scanner, LEIA .claude/skills/scan-myp/SKILL.md daquele repo e siga-o VERBATIM — listas de edições, comandos e entrega via myp_summary.py moram lá.
+description: Use when the operator wants to run the MYP Cards arbitrage scanner ("roda o MYP", "scan MYP", "escaneia a MYP"). O catálogo (~112 edições com preço TCG real) está dividido em 6 grupos por recência; PERGUNTE qual(is) grupo(s) rodar (AskUserQuestion), depois dê git pull na main de ~/tcg/myp-arbitrage-scanner, LEIA .claude/skills/scan-myp/SKILL.md daquele repo e siga-o VERBATIM — listas de edições, comandos e entrega via myp_summary.py moram lá.
 ---
 
 # MYP Scan (Pokémon) — wrapper do skill canônico do repo
@@ -113,7 +113,7 @@ repo. NÃO duplique aquele conteúdo aqui: a versão anterior deste arquivo
 copiava tudo e drifou (dizia 5 grupos; o repo tem 6 desde 2026-07-02) —
 wrapper fino desde 2026-08-06.
 
-**Fonte de verdade:** `~/myp-arbitrage-scanner/.claude/skills/scan-myp/SKILL.md`
+**Fonte de verdade:** `~/tcg/myp-arbitrage-scanner/.claude/skills/scan-myp/SKILL.md`
 (se este wrapper divergir dela, ela manda).
 
 ## Passo 1 — SEMPRE perguntar o grupo primeiro
@@ -133,7 +133,7 @@ repo; nunca deduzir/inventar substrings de cabeça.
 ## Passo 2 — atualizar o repo e seguir o skill canônico
 
 ```bash
-cd ~/myp-arbitrage-scanner && git pull origin main
+cd ~/tcg/myp-arbitrage-scanner && git pull origin main
 ```
 
 Depois LEIA `.claude/skills/scan-myp/SKILL.md` e siga-o à risca: rota local
@@ -189,8 +189,8 @@ skills = [os.path.expanduser(p) for p in (
     "~/.claude/skills/myp-dbz-scan/SKILL.md",
     "~/.claude/skills/myp-scan/SKILL.md")]
 targets = [os.path.expanduser(p) for p in (
-    "~/myp-arbitrage-scanner/.claude/skills/scan-myp-dbz/SKILL.md",
-    "~/myp-arbitrage-scanner/.claude/skills/scan-myp/SKILL.md")]
+    "~/tcg/myp-arbitrage-scanner/.claude/skills/scan-myp-dbz/SKILL.md",
+    "~/tcg/myp-arbitrage-scanner/.claude/skills/scan-myp/SKILL.md")]
 for p in skills:
     t = open(p, encoding="utf-8").read()
     m = re.match(r"^---\n(.*?)\n---\n", t, re.S)

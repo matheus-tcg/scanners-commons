@@ -3,7 +3,7 @@
 doubleholo_signals.py  —  PIPELINE consolidado (2026-06-27)
 
 Lado PYTHON da integração DoubleHolo. Faz a "cola" entre:
-  - o DOM-scraper JS (`~/doubleholo-scraper/doubleholo_scraper.js`) = LEITOR premium
+  - o DOM-scraper JS (`~/tcg/doubleholo-scraper/doubleholo_scraper.js`) = LEITOR premium
     canônico (lê o DOM logado, SEM token), e
   - a frota de scanners (Python).
 
@@ -11,7 +11,7 @@ Lado PYTHON da integração DoubleHolo. Faz a "cola" entre:
 >>> Leitura premium = DOM-scraper JS. Aqui NÃO se chama a API com token         <<<
 >>> (harvest de token é bloqueado de propósito; DOM-scrape não precisa).         <<<
 
-Ver: ~/scanners-commons/HANDOFF-DOUBLEHOLO.md  e  ~/doubleholo-scraper/HANDOFF.md
+Ver: ~/tcg/scanners-commons/HANDOFF-DOUBLEHOLO.md  e  ~/tcg/doubleholo-scraper/HANDOFF.md
 
 --------------------------------------------------------------------------------
 DUAS FUNÇÕES (o que sobrou após a reconciliação das 2 sessões)

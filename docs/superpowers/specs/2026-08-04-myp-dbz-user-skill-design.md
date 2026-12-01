@@ -49,7 +49,7 @@ Masters no MYP" — e a instrução de SEMPRE perguntar o grupo antes de rodar.
    inicial+promos · G3 Masters moderno/Zenkai · G4 Masters 2021-22 ·
    G5 Masters 2019-20 · G6 Masters clássico 2017-19. Rótulos apenas — as
    listas de edições vivem no repo.
-2. **Delegação dura:** dar `git pull` na main de `~/myp-arbitrage-scanner`,
+2. **Delegação dura:** dar `git pull` na main de `~/tcg/myp-arbitrage-scanner`,
    LER `.claude/skills/scan-myp-dbz/SKILL.md` e segui-lo à risca: listas
    verbatim de edições por grupo, rota local (`myp_dbz_scanner.py --resume`
    detached) vs rota nuvem (workflow `dbz-scan.yml`), e entrega via
@@ -62,7 +62,7 @@ Masters no MYP" — e a instrução de SEMPRE perguntar o grupo antes de rodar.
 ## Item 2 — refit do `myp-scan` (Pokémon) para o mesmo padrão
 
 Reescrever `C:\Users\mathe\.claude\skills\myp-scan\SKILL.md` como wrapper fino
-apontando para `~/myp-arbitrage-scanner/.claude/skills/scan-myp/SKILL.md`
+apontando para `~/tcg/myp-arbitrage-scanner/.claude/skills/scan-myp/SKILL.md`
 (6 grupos — cura o drift 5×6). Mantém os gatilhos atuais ("roda o MYP",
 "scan MYP", "escaneia a MYP") e os mesmos 3 blocos do Item 1, com menu de
 rótulos lido do skill do repo no momento do refit.
