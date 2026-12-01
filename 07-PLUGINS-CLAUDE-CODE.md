@@ -284,3 +284,23 @@ em cada issue do repo `pendencias`.
   verificadas nas docs oficiais do Claude Code.
 - **2026-09-11** — decisão do operador: plugins em scope `user`, nunca em
   `.claude/settings.json` de repo.
+
+### `advisor`, `retomar-projeto`, `salvar-progresso` — skills em todos os modos (2026-12-01)
+
+Cópias-mestras em `tooling/<skill>/SKILL.md`. Cada uma detecta o modo
+(terminal · só conector GitHub · sem acesso) e age conforme — antes,
+`retomar`/`salvar` dependiam de `~/.claude/projetos.md`, que não existe em
+chat, Cowork nem sessão na nuvem. O índice global passou a ser
+`projetos.md` no repo privado `matheuscllm-projects/pendencias` (alcançável
+de qualquer modo); `~/.claude/projetos.md` vira espelho opcional do PC.
+`advisor`: no Claude Code o `/advisor` nativo vence; nos outros modos a skill
+emula a segunda opinião nos 3 pontos (antes do caminho, erro repetido, antes
+de concluir).
+
+Empacotar (zip com `<skill>/SKILL.md`) e subir em claude.ai → Settings →
+Capabilities → Skills, **substituindo** as versões antigas de
+`retomar-projeto` e `salvar-progresso`:
+
+```bash
+cd tooling && for s in advisor retomar-projeto salvar-progresso; do zip -qr ../$s.skill $s; done
+```
