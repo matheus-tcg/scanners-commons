@@ -128,3 +128,10 @@ cd tooling && python -m pytest test_doubleholo_signals.py -q   # 14 testes, offl
   (`03-CHAVES-API.md`) — nomes, onde moram, como setar sem BOM — e jamais contém
   um valor. O repo é **público**: qualquer valor commitado vaza.
 - Ao registrar decisão nova do operador, sempre com **data** (padrão da frota).
+
+
+## Autonomia do Claude (operador, 30/11/2026)
+
+**Clique final:** quando o Claude não puder concluir uma ação sozinho, ele prepara tudo e preenche os dados necessários, deixando só o clique final de confirmação para o operador, que é a decisão final.
+
+**PR e merge:** abrir PR e fazer merge estão autorizados sem pedir, desde que o teste passe e a varredura de dados sensíveis esteja limpa. Parar e perguntar só se achar dado de paciente, chave ou token, se o teste falhar, ou se a mudança apagar arquivo importante.
