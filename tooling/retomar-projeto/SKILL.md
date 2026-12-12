@@ -1,6 +1,6 @@
 ---
 name: retomar-projeto
-description: Use quando o usuário digitar /retomar-projeto seguido de um nome ou apelido (ex.: english grammar, reels, on track), ou pedir para retomar um projeto. Localiza o projeto e devolve HANDOFF, README e CLAUDE.md, estado, pendências e próxima ação. Funciona em chat, Cowork e Claude Code (local ou nuvem).
+description: "Use quando o usuário digitar /retomar-projeto seguido de um nome ou apelido (ex.: english grammar, reels, on track), ou pedir para retomar um projeto. Localiza o projeto e devolve HANDOFF, README e CLAUDE.md, estado, pendências e próxima ação. Funciona em chat, Cowork e Claude Code (local ou nuvem)."
 ---
 
 # Retomar projeto
