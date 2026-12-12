@@ -24,7 +24,7 @@ Objetivo: deixar o projeto pronto para uma sessão nova retomar sem perguntar na
    - Prompt pronto para colar numa sessão nova.
 4. Atualizar `README.md`: o que o projeto faz, como instalar, rodar e testar, status. Sem pendências internas.
 5. Atualizar `CLAUDE.md` só se mudaram regras fixas, comandos ou arquitetura.
-6. Registrar no índice global `projetos.md` do repo privado `matheuscllm-projects/pendencias` (criar se não existir): uma linha `nome | apelidos | caminho local | URL GitHub | caminho do HANDOFF.md`; atualizar se já existir. No PC, espelhar em `~/.claude/projetos.md`.
+6. Registrar no índice global `projetos.md` do repo privado `matheuscllm-projects/pendencias` (criar se não existir): uma linha `nome | apelidos | caminho local | URL GitHub | caminho do HANDOFF.md | branch do HANDOFF`; atualizar se já existir. Se o HANDOFF foi salvo num branch de PR ainda não juntado, registrar esse branch (senão, a principal); voltar à principal quando o PR for juntado. No PC, espelhar em `~/.claude/projetos.md`.
 7. Commit pequeno (`docs: salvar progresso`) e push seguindo as regras do projeto (branch + PR quando exigido). Nunca force-push na principal.
 8. Responder com: o que foi atualizado, caminho/URL de cada arquivo e a próxima ação.
 

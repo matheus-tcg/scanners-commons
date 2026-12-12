@@ -19,7 +19,9 @@ Entrada: termo livre depois do comando (ex.: `english grammar`, `reels`, `on tra
 4. Mais de um candidato: listar até 5 e pedir para escolher. Nenhum: dizer isso e sugerir `/salvar-progresso` no projeto certo.
 
 ## 2. Ler o projeto
-- Modo A: se o repo não estiver na máquina, clonar (na nuvem, anexar o repo antes); `git pull --ff-only`.
+- Usar o branch do HANDOFF registrado no índice (coluna `branch do HANDOFF`; sem a coluna, a principal). Se o branch não existir mais, usar a principal e avisar.
+- Modo A: se o repo não estiver na máquina, clonar (na nuvem, anexar o repo antes); `git fetch` e `git checkout <branch do HANDOFF>`, depois `git pull --ff-only`.
+- Modo B: ler os arquivos pelo conector nesse branch (parâmetro `ref`).
 - Ler só `HANDOFF.md`, `README.md` e `CLAUDE.md` (não o projeto inteiro).
 
 ## 3. Responder
